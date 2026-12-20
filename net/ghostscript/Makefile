@@ -12,7 +12,7 @@ PKG_VERSION:=10.08.1
 PKG_VERSION_LIBDIR:=10.08.1
 PKG_RELEASE:=1
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10060/$(PKG-SOURCE)
+PKG_SOURCE_URL:=https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/$(PKG-SOURCE)
 PKG_MD5SUM:=81cafa18145ea9c3809634179091dd4a
 
 PKG_BUILD_DEPENDS:=ghostscript/host
