@@ -20,13 +20,13 @@ include $(INCLUDE_DIR)/package.mk
 
 # Use TARGET_CXXFLAGS for C++ specific stuff and let the build system handle paths
 TARGET_CXXFLAGS += -std=c++17 -DHAVE_CPP_POPPLER_VERSION_H -w
-TARGET_CPPFLAGS += -I$(STAGING_DIR)/usr/include/poppler
+# TARGET_CPPFLAGS += -I$(STAGING_DIR)/usr/include/poppler
 
 define Package/openprinting-cups-filters
   SECTION:=Net
   CATEGORY:=Network
   TITLE:=OpenPrinting CUPS filters
-  DEPENDS:=+cups +libcupsimage +fontconfig +libijs +libtiff +libjpeg +libpng +poppler +qpdf +libstdcpp +libdbus +libexif +libavahi-client
+  DEPENDS:=+cups +libcupsimage +fontconfig +libijs +libtiff +libjpeg +libpng +ghostscript +qpdf +libstdcpp +libdbus +libexif +libavahi-client
   URL:=http://www.openprinting.org
   SUBMENU:=Printing
 endef
@@ -53,8 +53,7 @@ define Build/Configure
 	--with-cups-config=$(STAGING_DIR)/usr/bin/cups-config \
 	--with-fontconfig-cflags="-I$(STAGING_DIR)/usr/include" \
 	--with-fontconfig-libs="-L$(STAGING_DIR)/usr/lib -lfontconfig" \
-	--with-poppler-cflags="-I$(STAGING_DIR)/usr/include/poppler/cpp -I$(STAGING_DIR)/usr/include/poppler" \
-	--with-poppler-libs="-L$(STAGING_DIR)/usr/lib -lpoppler -lpoppler-cpp" \
+	--disable-poppler \
 	)
 endef
 
@@ -63,7 +62,7 @@ define Build/Compile
 	# 1. Strip the poisoned host path
 	find $(PKG_BUILD_DIR) -name Makefile -exec $(SED) 's|-I/usr/include||g' {} +
 	# 2. Safety check: ensure any stray poppler paths have the -I prefix
-	find $(PKG_BUILD_DIR) -name Makefile -exec $(SED) 's| /poppler|-I$(STAGING_DIR)/usr/include/poppler|g' {} +
+	# find $(PKG_BUILD_DIR) -name Makefile -exec $(SED) 's| /poppler|-I$(STAGING_DIR)/usr/include/poppler|g' {} +
 	$(call Build/Compile/Default)
 endef
 
